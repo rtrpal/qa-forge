@@ -69,6 +69,18 @@ const allowedCategories = [
         "MEASURABILITY"
     ];
 
+
+    const allowedIssues = [
+        "UNCLEAR_REQUIREMENT",
+        "MISSING_ACCEPTANCE_CRITERIA",
+        "MISSING_PERFORMANCE_TARGET",
+        "MISSING_CAPACITY_TARGET",
+        "UNTESTABLE_REQUIREMENT",
+        "CONFLICTING_REQUIREMENTS",
+        "MISSING_SECURITY_DETAILS",
+        "MISSING_USABILITY_DETAILS"
+    ];
+
     // Ensure findings is an array before checking its contents.
     if (!Array.isArray(evaluation.findings)) {
         throw new Error("Findings must be an array");
@@ -89,15 +101,11 @@ const allowedCategories = [
                  throw new Error("Invalid finding criterion");
         }
 
-        if (typeof finding.issue !== "string") {
+        if (typeof finding.issue !== "string" || !allowedIssues.includes(finding.issue)) {
             throw new Error("Invalid finding issue");
-        }
-
-        if (finding.issue.trim() === "") {
-            throw new Error("Finding issue cannot be empty");
-        }  
+        } 
         
-         if (typeof finding.explanation !== "string") {
+        if (typeof finding.explanation !== "string") {
             throw new Error("Invalid finding explanation");
         }
 
@@ -117,6 +125,8 @@ const allowedCategories = [
             throw new Error("Each suggested question must be a string");
         }
     }
+
+    
 
     // Return true when the basic structural checks pass.
     // This does not yet validate the values inside each field.

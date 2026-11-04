@@ -196,20 +196,20 @@ assert.throws(() => validateEvaluation({
 });
 
 
-// Test 18: Reject finding.issue if it contains only whitespace.
+// Test 18: Reject finding.issue if doesn't match with list.
 assert.throws(() => validateEvaluation({
     categories: ["FUNCTIONAL"],
     qualityStatus: "ACCEPTABLE",
     findings: [
         {
             criterion: "CLARITY",
-            issue: "   ",
+            issue: "UNCLEAR",
             explanation: "The requirement is ambiguous."
         }
     ],
     suggestedQuestions: []
 }), {
-    message: "Finding issue cannot be empty"
+    message: "Invalid finding issue"
 });
 
 // Test 19: Reject finding.issue if not string.
@@ -313,5 +313,8 @@ assert.throws(() => validateEvaluation({
 }), {
     message: "Finding explanation cannot be empty"
 });
+
+
+
 // Print a success message if all assertions pass.
 console.log("All evaluation validator tests passed!");

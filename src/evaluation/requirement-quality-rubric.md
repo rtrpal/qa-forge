@@ -116,4 +116,29 @@ Each finding should contain:
 - `issue`: A stable issue code.
 - `explanation`: A concise explanation of the finding.
 
+### Allowed Issue Codes
+
+Each finding's `issue` field must use exactly one of the following approved codes:
+
+| Issue Code | Description |
+|---|---|
+| `UNCLEAR_REQUIREMENT` | The requirement is ambiguous or difficult to understand. |
+| `MISSING_ACCEPTANCE_CRITERIA` | Expected behavior or success conditions are missing. |
+| `MISSING_PERFORMANCE_TARGET` | A performance requirement lacks a measurable target. |
+| `MISSING_CAPACITY_TARGET` | A capacity requirement lacks a measurable target. |
+| `UNTESTABLE_REQUIREMENT` | The requirement cannot be reliably verified as written. |
+| `CONFLICTING_REQUIREMENTS` | The requirement conflicts with another stated requirement. |
+| `MISSING_SECURITY_DETAILS` | Important security expectations are unspecified. |
+| `MISSING_USABILITY_DETAILS` | Important usability expectations are unspecified. |
+
+### Rules
+
+- The AI must use only the issue codes listed above.
+- The AI must not invent new issue codes.
+- An issue code should be used only when relevant to the requirement.
+- Do not report missing performance or capacity targets for requirements where they are not applicable.
+- The `explanation` field must describe the specific problem in plain language.
+- If multiple distinct issues exist, the AI may return multiple findings.
+
 The output must follow the application's approved schema. Invalid or incomplete responses must be detected before they are passed to downstream components.
+
