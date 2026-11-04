@@ -62,6 +62,13 @@ const allowedCategories = [
          "explanation"
     ];
 
+    const allowedCriteria = [
+        "CLASSIFICATION",
+        "CLARITY",
+        "TESTABILITY",
+        "MEASURABILITY"
+    ];
+
     // Ensure findings is an array before checking its contents.
     if (!Array.isArray(evaluation.findings)) {
         throw new Error("Findings must be an array");
@@ -69,20 +76,54 @@ const allowedCategories = [
 
     // Check each finding object to ensure all required fields exist.
     for (const finding of evaluation.findings) {
+        if(finding === null || typeof finding !== "object" || Array.isArray(finding)){
+            throw new Error("Each finding must be an object");
+        }
         for (const field of requiredFindingFields) {
             if (!(field in finding)) {
                  throw new Error(`Missing required field in finding: ${field}`);
             }
+
         }
+        if(!allowedCriteria.includes(finding.criterion)){
+                 throw new Error("Invalid finding criterion");
+        }
+
+        if (typeof finding.issue !== "string") {
+            throw new Error("Invalid finding issue");
+        }
+
+        if (finding.issue.trim() === "") {
+            throw new Error("Finding issue cannot be empty");
+        }  
+        
+         if (typeof finding.explanation !== "string") {
+            throw new Error("Invalid finding explanation");
+        }
+
+        if (finding.explanation.trim() === "") {
+            throw new Error("Finding explanation cannot be empty");
+        }  
     }
     
-
+    // Ensure suggestedQuestions is an array.
+    if(!Array.isArray(evaluation.suggestedQuestions)){
+        throw new Error("Suggested questions must be an array");
+    }
     
+   // Ensure every suggested question is a string.
+    for (const quest of evaluation.suggestedQuestions) {
+        if (typeof quest !== "string") {
+            throw new Error("Each suggested question must be a string");
+        }
+    }
 
     // Return true when the basic structural checks pass.
     // This does not yet validate the values inside each field.
     return true;
 }
+
+
 
 // Export the function so our tests and other modules can use it.
 module.exports = { validateEvaluation };
