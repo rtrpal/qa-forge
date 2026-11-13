@@ -1,4 +1,9 @@
 // Validates the basic structure of an AI-generated requirement evaluation.
+
+// Reference implementation:
+// This manual validator was created to understand
+// requirement evaluation validation logic.
+// The primary project validator uses Ajv.
 function validateEvaluation(evaluation) {
 
     // Reject missing inputs and values that aren't evaluation objects.

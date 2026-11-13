@@ -1,0 +1,86 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Forge Requirement Evaluation",
+  "description": "Defines the expected structure of a requirement quality evaluation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories",
+    "qualityStatus",
+    "findings",
+    "suggestedQuestions"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "FUNCTIONAL",
+          "PERFORMANCE",
+          "CAPACITY",
+          "SECURITY",
+          "USABILITY",
+          "OTHER"
+        ]
+      }
+    },
+    "qualityStatus": {
+      "type": "string",
+      "enum": [
+        "ACCEPTABLE",
+        "ACCEPTABLE_WITH_WARNINGS",
+        "NEEDS_REVIEW"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion",
+          "issue",
+          "explanation"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "CLASSIFICATION",
+              "CLARITY",
+              "TESTABILITY",
+              "MEASURABILITY"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "UNCLEAR_REQUIREMENT",
+              "MISSING_ACCEPTANCE_CRITERIA",
+              "MISSING_PERFORMANCE_TARGET",
+              "MISSING_CAPACITY_TARGET",
+              "UNTESTABLE_REQUIREMENT",
+              "CONFLICTING_REQUIREMENTS",
+              "MISSING_SECURITY_DETAILS",
+              "MISSING_USABILITY_DETAILS"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "pattern": "[\\s\\S]*\\S[\\s\\S]*"
+          }
+        }
+      }
+    },
+    "suggestedQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "[\\s\\S]*\\S[\\s\\S]*"
+      }
+    }
+  }
+}
