@@ -1,9 +1,21 @@
 
+/*
+ * Purpose:
+ * Generate structured test cases for an approved requirement.
+ * Retrieve the current requirement version and its evaluation,
+ * validate the AI response, and save generated test cases in JSON.
+ */
+
 require("dotenv").config();
 
 const OpenAI = require("openai");
 const fs = require("node:fs");
 const path = require("node:path");
+
+const {
+    loadRequirements,
+    saveRequirements
+} = require("../requirements/requirement-store");
 
 const {
     validateTestCasesSchema
@@ -48,12 +60,47 @@ function createOpenAISchema(schema) {
 
     return apiSchema;
 }
-async function generateTestCases(requirement, evaluation) {
 
-    if (typeof requirement !== "string" || !requirement.trim()) {
-        throw new Error("Requirement cannot be empty");
+async function generateTestCases(requirementId) {
+
+    // Validate requirement ID.
+    if (typeof requirementId !== "string" || !requirementId.trim()) {
+        throw new Error("Requirement ID cannot be empty");
     }
 
+    // Load saved requirements.
+    const requirements = loadRequirements();
+
+    // Find the requested requirement.
+    const requirementRecord = requirements.find(
+        record => record.requirementId === requirementId
+    );
+
+    if (!requirementRecord) {
+        throw new Error("Requirement not found");
+    }
+
+    // Find the current requirement version.
+    const currentVersion = requirementRecord.versions.find(
+        version => version.version === requirementRecord.currentVersion
+    );
+
+    if (!currentVersion) {
+        throw new Error("Current requirement version not found");
+    }
+
+    // Ensure the current version is approved.
+    if (
+        currentVersion.workflowStatus !== "APPROVED" ||
+        !currentVersion.approval ||
+        currentVersion.approval.approved !== true
+    ) {
+        throw new Error(
+            "Requirement must be approved before generating test cases"
+        );
+    }
+
+    // Generate test cases using AI.
     const response = await client.responses.create({
         model: "gpt-5.2",
 
@@ -77,13 +124,13 @@ async function generateTestCases(requirement, evaluation) {
 
         input: `
             Original requirement:
-            ${requirement}
+            ${currentVersion.requirement}
 
             Requirement evaluation:
-            ${JSON.stringify(evaluation || {})}
+            ${JSON.stringify(currentVersion.evaluation || {})}
         `,
 
-       text: {
+        text: {
             format: {
                 type: "json_schema",
                 name: "generated_test_cases",
@@ -93,6 +140,7 @@ async function generateTestCases(requirement, evaluation) {
         }
     });
 
+    // Ensure the AI returned a complete response.
     if (response.status !== "completed" || !response.output_text) {
         throw new Error(
             "AI did not return a complete test-case response"
@@ -105,13 +153,18 @@ async function generateTestCases(requirement, evaluation) {
         throw new Error("AI response must contain a testCases array");
     }
 
-  // Validate the complete AI response using Ajv.
+    // Validate the complete AI response using Ajv.
     if (!validateTestCasesSchema(result)) {
         throw new Error(
             "Invalid generated test cases: " +
             JSON.stringify(validateTestCasesSchema.errors)
         );
     }
+
+    // Save generated test cases against the current version.
+    currentVersion.testCases = result.testCases;
+
+    saveRequirements(requirements);
 
     return result.testCases;
 }

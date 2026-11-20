@@ -1,43 +1,85 @@
+
 const assert = require("node:assert/strict");
-const { processRequirement } = require("../src/requirements/requirement");
+const fs = require("node:fs");
 
-// Test 1: Valid requirement
-const result = processRequirement("Users should be able to log in");
+const {
+    processRequirement
+} = require("../src/requirements/requirement");
 
-assert.equal(
-    result.originalRequirement,
-    "Users should be able to log in"
-);
+const {
+    loadRequirements,
+    saveRequirements
+} = require("../src/requirements/requirement-store");
 
-assert.equal(result.status, "RECEIVED");
+function runTests() {
+    try {
+        // Start with empty storage.
+        saveRequirements([]);
 
-console.log("Test 1 PASSED: Valid requirement");
+        // Test 1: Valid requirement
+        const result = processRequirement(
+            "Users should be able to log in"
+        );
 
-// Test 2: Empty requirement
-assert.throws(
-    () => processRequirement(""),
-    {
-        message: "Requirement cannot be empty"
+        assert.equal(
+            result.versions[0].requirement,
+            "Users should be able to log in"
+        );
+
+        assert.equal(result.currentVersion, 1);
+        assert.equal(result.versions[0].workflowStatus, "RECEIVED");
+        assert.equal(result.versions[0].approval, null);
+
+        console.log("Test 1 PASSED: Valid requirement");
+
+        // Test 2: Empty requirement
+        assert.throws(
+            () => processRequirement(""),
+            { message: "Requirement cannot be empty" }
+        );
+
+        console.log("Test 2 PASSED: Empty requirement rejected");
+
+        // Test 3: Null requirement
+        assert.throws(
+            () => processRequirement(null),
+            { message: "Requirement cannot be empty" }
+        );
+
+        console.log("Test 3 PASSED: Null requirement rejected");
+
+        // Test 4: Whitespace-only requirement
+        assert.throws(
+            () => processRequirement("    "),
+            { message: "Requirement cannot be empty" }
+        );
+
+        console.log("Test 4 PASSED: Whitespace-only requirement rejected");
+
+        // Test 5: Requirement persisted in JSON
+        const savedRequirements = loadRequirements();
+
+        assert.equal(savedRequirements.length, 1);
+        assert.equal(
+            savedRequirements[0].requirementId,
+            result.requirementId
+        );
+
+        console.log("Test 5 PASSED: Requirement persisted");
+
+        console.log("\nAll requirement tests passed!");
+
+    } finally {
+        // Restore the original data after testing.
+        const backup = JSON.parse(
+            fs.readFileSync(
+                require("node:path").join(__dirname, "../src/requirements/requirements.backup.json"),
+                "utf8"
+            )
+        );
+
+        saveRequirements(backup);
     }
-);
+}
 
-console.log("Test 2 PASSED: Empty requirement rejected");
-
-// Test 3: null requirement
-assert.throws(
-    ()=>processRequirement(null),
-    {
-        message: "Requirement cannot be empty"
-    });
-
-console.log("Test 3 PASSED: Null requirement rejected");
-
-// Test 4: white Space requirement
-assert.throws(
-    ()=>processRequirement("    "),
-    {
-        message: "Requirement cannot be empty"
-    });
-
-console.log("Test 4 PASSED: Whitespace-only requirement rejected");
-
+runTests();
