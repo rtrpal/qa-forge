@@ -4,8 +4,9 @@
  * Central Playwright configuration for QA Forge browser tests.
  * Configure Chromium, execution settings, and test reporting.
  */
-
+require("dotenv").config();
 const { defineConfig } = require("@playwright/test");
+
 
 module.exports = defineConfig({
     // Location of browser automation tests.

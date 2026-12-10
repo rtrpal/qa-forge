@@ -7,3 +7,5 @@ dist/
 src/requirements/requirements.backup.json
 playwright-report/
 test-results/
+src/test-data/generated-test-data.json
+src/test-generation/generated-playwright-tests.json

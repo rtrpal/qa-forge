@@ -1,0 +1,63 @@
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "testData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "testCaseId": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "VALID",
+                    "INVALID",
+                    "BOUNDARY",
+                    "EMPTY"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "AI",
+                    "HUMAN"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value",
+                "category",
+                "source"
+              ]
+            }
+          }
+        },
+        "required": [
+          "testCaseId",
+          "data"
+        ]
+      }
+    }
+  },
+  "required": [
+    "testData"
+  ]
+}
