@@ -1,0 +1,90 @@
+[
+  {
+    "requirementId": "8887f3b5-1f51-4d4c-8676-14ec07cf5e9a",
+    "applicationId": "sauce-demo",
+    "generatedAt": "2026-12-10T04:15:21.606Z",
+    "locatorRecommendations": [
+      {
+        "testCaseId": "TC-LOGIN-001",
+        "stepNumber": 1,
+        "targetDescription": "Username input field",
+        "recommendedLocator": "page.getByTestId(\"username\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "UI inventory contains the username text input with dataTest=\"username\", which maps directly to Playwright getByTestId."
+      },
+      {
+        "testCaseId": "TC-LOGIN-001",
+        "stepNumber": 2,
+        "targetDescription": "Password input field",
+        "recommendedLocator": "page.getByTestId(\"password\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "UI inventory contains the password input with dataTest=\"password\", making getByTestId the most stable locator."
+      },
+      {
+        "testCaseId": "TC-LOGIN-001",
+        "stepNumber": 3,
+        "targetDescription": "Login/Sign in submit button",
+        "recommendedLocator": "page.getByTestId(\"login-button\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "UI inventory contains the submit input for logging in with dataTest=\"login-button\", suitable for clicking to submit the form."
+      },
+      {
+        "testCaseId": "TC-LOGIN-002",
+        "stepNumber": 1,
+        "targetDescription": "Username input field",
+        "recommendedLocator": "page.getByTestId(\"username\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The username field is present in the UI inventory with dataTest=\"username\"."
+      },
+      {
+        "testCaseId": "TC-LOGIN-002",
+        "stepNumber": 2,
+        "targetDescription": "Password input field",
+        "recommendedLocator": "page.getByTestId(\"password\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The password field is present in the UI inventory with dataTest=\"password\"."
+      },
+      {
+        "testCaseId": "TC-LOGIN-002",
+        "stepNumber": 3,
+        "targetDescription": "Login form submit button",
+        "recommendedLocator": "page.getByTestId(\"login-button\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The login submit control is present in the UI inventory with dataTest=\"login-button\" and is the appropriate target to submit the form."
+      },
+      {
+        "testCaseId": "TC-LOGIN-003",
+        "stepNumber": 1,
+        "targetDescription": "Username input field",
+        "recommendedLocator": "page.getByTestId(\"username\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The username field is present in the UI inventory with dataTest=\"username\"."
+      },
+      {
+        "testCaseId": "TC-LOGIN-003",
+        "stepNumber": 2,
+        "targetDescription": "Password input field",
+        "recommendedLocator": "page.getByTestId(\"password\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The password field is present in the UI inventory with dataTest=\"password\"."
+      },
+      {
+        "testCaseId": "TC-LOGIN-003",
+        "stepNumber": 3,
+        "targetDescription": "Login form submit button",
+        "recommendedLocator": "page.getByTestId(\"login-button\")",
+        "locatorStrategy": "TEST_ID",
+        "confidence": "HIGH",
+        "reason": "The login submit control is present in the UI inventory with dataTest=\"login-button\" and is the correct element to click to submit."
+      }
+    ]
+  }
+]

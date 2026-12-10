@@ -1,1 +1,149 @@
-[]
+[
+  {
+    "requirementId": "8887f3b5-1f51-4d4c-8676-14ec07cf5e9a",
+    "currentVersion": 2,
+    "versions": [
+      {
+        "version": 1,
+        "requirement": "Users should be able to log in",
+        "evaluation": {
+          "categories": [
+            "FUNCTIONAL",
+            "SECURITY"
+          ],
+          "qualityStatus": "ACCEPTABLE_WITH_WARNINGS",
+          "findings": [
+            {
+              "criterion": "CLARITY",
+              "issue": "UNCLEAR_REQUIREMENT",
+              "explanation": "The requirement states that users can log in, but it does not specify what counts as a “user” (e.g., customer, employee, admin) or what systems/channels are in scope (web app, mobile app, API)."
+            },
+            {
+              "criterion": "TESTABILITY",
+              "issue": "MISSING_ACCEPTANCE_CRITERIA",
+              "explanation": "No success/failure conditions are described (e.g., what credentials are used, what happens on successful login, and what error behavior is expected on invalid credentials), making consistent verification difficult."
+            },
+            {
+              "criterion": "TESTABILITY",
+              "issue": "MISSING_SECURITY_DETAILS",
+              "explanation": "Login implies authentication, but key security expectations are not specified (e.g., password rules or SSO, MFA requirement, session timeout, lockout/rate limiting), which affects how the feature should be implemented and tested."
+            }
+          ],
+          "suggestedQuestions": [
+            "Which user types must be able to log in (customers, employees, admins)?",
+            "Which channels must support login (web, iOS/Android, API) and are there any out of scope?",
+            "What authentication methods are supported (username/password, email+password, SSO providers), and is MFA required?",
+            "What should happen on successful login (redirect target, session created, remember-me behavior) and on failed login (error message, retry limits)?",
+            "Are there security policies required for login (password complexity, account lockout, rate limiting, session timeout) that must be enforced?"
+          ]
+        },
+        "workflowStatus": "PENDING_APPROVAL",
+        "approval": null
+      },
+      {
+        "version": 2,
+        "requirement": "The application should allow registered users to log in using valid usernames and passwords. The application should display an appropriate error message when users enter invalid credentials.",
+        "evaluation": {
+          "categories": [
+            "FUNCTIONAL",
+            "SECURITY"
+          ],
+          "qualityStatus": "ACCEPTABLE_WITH_WARNINGS",
+          "findings": [
+            {
+              "criterion": "CLARITY",
+              "issue": "UNCLEAR_REQUIREMENT",
+              "explanation": "The phrase \"appropriate error message\" is subjective; the requirement does not define what message to show, where to show it, or whether different invalid-credential cases should be distinguished."
+            },
+            {
+              "criterion": "TESTABILITY",
+              "issue": "MISSING_ACCEPTANCE_CRITERIA",
+              "explanation": "The requirement does not specify key login behaviors needed for consistent verification, such as whether the user is authenticated into a session, what happens after successful login (e.g., redirect/landing page), and what conditions count as \"invalid credentials\" (wrong password, unknown username, blank fields, locked account)."
+            },
+            {
+              "criterion": "MEASURABILITY",
+              "issue": "MISSING_SECURITY_DETAILS",
+              "explanation": "Because this is an authentication feature, important security expectations are not stated (e.g., whether error messages must avoid revealing whether the username exists, requirements for password handling, account lockout or rate limiting)."
+            }
+          ],
+          "suggestedQuestions": [
+            "What exact error text (or set of messages) should be shown for invalid credentials, and where should it appear in the UI?",
+            "After a successful login, what should the application do (e.g., create a session, redirect to a specific page, show the user’s name)?",
+            "Which cases should be treated as \"invalid credentials\" (unknown username, wrong password, empty fields, disabled/locked account), and should they produce the same or different messages?",
+            "Should the error message be generic to avoid revealing whether a username exists?",
+            "Are there required security controls for login attempts (e.g., rate limiting, temporary lockout, MFA), and any password rules (e.g., hashing/never logging passwords)?"
+          ]
+        },
+        "workflowStatus": "APPROVED",
+        "approval": {
+          "approved": true,
+          "justification": null,
+          "override": false
+        },
+        "testCases": [
+          {
+            "testCaseId": "TC-LOGIN-001",
+            "title": "Registered user can log in with valid username and password",
+            "type": "POSITIVE",
+            "priority": "HIGH",
+            "preconditions": [
+              "A registered user account exists with a known valid username and password",
+              "User is on the login screen/page"
+            ],
+            "steps": [
+              "Enter the valid username",
+              "Enter the valid password",
+              "Submit the login form (e.g., click Log in/Sign in)"
+            ],
+            "expectedResult": "The user is successfully logged in (authentication succeeds and the application reflects an authenticated state)."
+          },
+          {
+            "testCaseId": "TC-LOGIN-002",
+            "title": "Error message is displayed when an existing username is used with an invalid password",
+            "type": "NEGATIVE",
+            "priority": "HIGH",
+            "preconditions": [
+              "A registered user account exists with a known valid username",
+              "User is on the login screen/page"
+            ],
+            "steps": [
+              "Enter the valid username",
+              "Enter an invalid password for that username",
+              "Submit the login form"
+            ],
+            "expectedResult": "Login is not successful and an error message is displayed indicating invalid credentials."
+          },
+          {
+            "testCaseId": "TC-LOGIN-003",
+            "title": "Error message is displayed when an unknown username is used with any password",
+            "type": "NEGATIVE",
+            "priority": "HIGH",
+            "preconditions": [
+              "User is on the login screen/page",
+              "A username is available that is not registered in the system"
+            ],
+            "steps": [
+              "Enter an unregistered/unknown username",
+              "Enter any password value",
+              "Submit the login form"
+            ],
+            "expectedResult": "Login is not successful and an error message is displayed indicating invalid credentials."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requirementId": "0ea7fa92-afcd-4b23-bf3e-b3864ce7615c",
+    "currentVersion": 1,
+    "versions": [
+      {
+        "version": 1,
+        "requirement": "Users should be able to reset their password",
+        "evaluation": null,
+        "workflowStatus": "RECEIVED",
+        "approval": null
+      }
+    ]
+  }
+]

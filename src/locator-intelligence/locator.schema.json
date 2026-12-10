@@ -1,0 +1,65 @@
+
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "locatorRecommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "testCaseId": {
+            "type": "string"
+          },
+          "stepNumber": {
+            "type": "integer"
+          },
+          "targetDescription": {
+            "type": "string"
+          },
+          "recommendedLocator": {
+            "type": "string"
+          },
+          "locatorStrategy": {
+            "type": "string",
+            "enum": [
+              "TEST_ID",
+              "ROLE",
+              "LABEL",
+              "PLACEHOLDER",
+              "TEXT",
+              "CSS",
+              "ID",
+              "NAME",
+              "UNRESOLVED"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "testCaseId",
+          "stepNumber",
+          "targetDescription",
+          "recommendedLocator",
+          "locatorStrategy",
+          "confidence",
+          "reason"
+        ]
+      }
+    }
+  },
+  "required": [
+    "locatorRecommendations"
+  ]
+}

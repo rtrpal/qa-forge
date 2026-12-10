@@ -1,0 +1,51 @@
+[
+  {
+    "applicationId": "sauce-demo",
+    "applicationName": "Sauce Demo",
+    "pageUrl": "https://www.saucedemo.com/",
+    "pageTitle": "Swag Labs",
+    "discoveredAt": "2026-12-10T03:30:54.263Z",
+    "discoveredElementCount": 3,
+    "elements": [
+      {
+        "tagName": "input",
+        "type": "text",
+        "id": "user-name",
+        "name": "user-name",
+        "placeholder": "Username",
+        "ariaLabel": "Username",
+        "labels": [],
+        "dataTest": "username",
+        "role": null,
+        "text": null,
+        "href": null
+      },
+      {
+        "tagName": "input",
+        "type": "password",
+        "id": "password",
+        "name": "password",
+        "placeholder": "Password",
+        "ariaLabel": "Password",
+        "labels": [],
+        "dataTest": "password",
+        "role": null,
+        "text": null,
+        "href": null
+      },
+      {
+        "tagName": "input",
+        "type": "submit",
+        "id": "login-button",
+        "name": "login-button",
+        "placeholder": null,
+        "ariaLabel": null,
+        "labels": [],
+        "dataTest": "login-button",
+        "role": null,
+        "text": null,
+        "href": null
+      }
+    ]
+  }
+]

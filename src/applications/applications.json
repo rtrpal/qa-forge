@@ -1,0 +1,10 @@
+
+[
+  {
+    "applicationId": "sauce-demo",
+    "name": "Sauce Demo",
+    "baseUrl": "https://www.saucedemo.com/",
+    "description": "Demo e-commerce application used for QA Forge automation testing",
+    "status": "ACTIVE"
+  }
+]
